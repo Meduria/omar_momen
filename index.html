@@ -200,6 +200,23 @@
       .contact-panel { align-items: start; flex-direction: column; }
       .footer-inner { align-items: start; flex-direction: column; }
     }
+  
+    /* Floating portfolio assistant — same friendly character, without the haircut */
+    .portfolio-bot{position:fixed;right:clamp(14px,3vw,34px);bottom:clamp(16px,3vw,30px);z-index:50;display:flex;align-items:flex-end;gap:12px;pointer-events:none}
+    .portfolio-bot-button{position:relative;display:grid;place-items:center;width:68px;height:68px;flex:0 0 68px;border:1px solid rgba(213,244,122,.55);border-radius:50%;background:var(--lime);color:#171a11;box-shadow:0 14px 38px rgba(0,0,0,.34),0 0 0 7px rgba(213,244,122,.07);cursor:pointer;pointer-events:auto;transition:transform 1s cubic-bezier(.16,1,.3,1),box-shadow 1s cubic-bezier(.16,1,.3,1),background 1s ease}
+    .portfolio-bot-button:hover{transform:translateY(-5px) scale(1.04);box-shadow:0 20px 44px rgba(0,0,0,.4),0 0 0 10px rgba(213,244,122,.09)}
+    .portfolio-bot-face{position:relative;width:43px;height:43px;border:2px solid #171a11;border-radius:46% 46% 43% 43%;background:#f0f0e7;box-shadow:inset 0 -4px 0 rgba(0,0,0,.08);transition:transform .7s cubic-bezier(.16,1,.3,1)}
+    .portfolio-bot-face::before{content:"";position:absolute;left:9px;top:15px;width:5px;height:7px;border-radius:50%;background:#171a11;box-shadow:17px 0 #171a11}
+    .portfolio-bot-face::after{content:"";position:absolute;left:15px;top:27px;width:10px;height:4px;border-bottom:2px solid #171a11;border-radius:0 0 12px 12px;transition:height .15s ease,border-radius .15s ease}
+    .portfolio-bot.is-talking .portfolio-bot-face::after{height:8px;border:2px solid #171a11;border-radius:50%;background:#171a11}
+    .portfolio-bot-bubble{position:relative;max-width:min(245px,calc(100vw - 120px));padding:13px 16px;border:1px solid var(--line);border-radius:17px 17px 5px 17px;background:rgba(23,25,21,.96);color:var(--text);font-size:.83rem;font-weight:650;line-height:1.45;box-shadow:0 14px 38px rgba(0,0,0,.28);backdrop-filter:blur(14px);opacity:0;transform:translateY(9px) scale(.96);transform-origin:bottom right;transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1);pointer-events:none}
+    .portfolio-bot-bubble::after{content:"";position:absolute;right:-6px;bottom:11px;width:10px;height:10px;background:rgba(23,25,21,.96);border-right:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
+    .portfolio-bot-bubble.is-visible{opacity:1;transform:translateY(0) scale(1)}
+    .portfolio-bot-bubble-text::after{content:"";display:inline-block;width:2px;height:1em;margin-left:3px;vertical-align:-.13em;background:var(--lime);animation:portfolioBotCaret .8s steps(1) infinite}
+    @keyframes portfolioBotCaret{50%{opacity:0}}
+    @media(max-width:600px){.portfolio-bot{right:12px;bottom:14px;gap:8px}.portfolio-bot-button{width:60px;height:60px;flex-basis:60px}.portfolio-bot-face{transform:scale(.92)}.portfolio-bot-bubble{font-size:.78rem;padding:11px 13px}}
+    @media(prefers-reduced-motion:reduce){.portfolio-bot-button,.portfolio-bot-bubble,.portfolio-bot-face,.portfolio-bot-bubble-text::after{transition:none!important;animation:none!important}}
+
   </style>
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -364,7 +381,51 @@
     </div>
   </footer>
 
+
+  <div class="portfolio-bot" id="portfolio-bot">
+    <div class="portfolio-bot-bubble" id="portfolio-bot-bubble" role="status" aria-live="polite"><span class="portfolio-bot-bubble-text" id="portfolio-bot-message"></span></div>
+    <button class="portfolio-bot-button" id="portfolio-bot-button" type="button" aria-label="Open Omar's contact section" title="Let's talk">
+      <span class="portfolio-bot-face" aria-hidden="true"></span>
+    </button>
+  </div>
+
   <script>
+
+    const portfolioBot = document.querySelector('#portfolio-bot');
+    const portfolioBotBubble = document.querySelector('#portfolio-bot-bubble');
+    const portfolioBotMessage = document.querySelector('#portfolio-bot-message');
+    const portfolioBotButton = document.querySelector('#portfolio-bot-button');
+    const portfolioBotCopy = 'How can I help you?';
+    let portfolioBotCycle;
+    let portfolioBotTyping;
+    function showPortfolioBotMessage() {
+      clearInterval(portfolioBotTyping);
+      portfolioBotMessage.textContent = '';
+      portfolioBotBubble.classList.add('is-visible');
+      portfolioBot.classList.add('is-talking');
+      let letter = 0;
+      portfolioBotTyping = setInterval(() => {
+        portfolioBotMessage.textContent += portfolioBotCopy.charAt(letter);
+        letter++;
+        if (letter >= portfolioBotCopy.length) {
+          clearInterval(portfolioBotTyping);
+          setTimeout(() => portfolioBot.classList.remove('is-talking'), 700);
+        }
+      }, 48);
+      setTimeout(() => portfolioBotBubble.classList.remove('is-visible'), 10000);
+    }
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setTimeout(showPortfolioBotMessage, 1200);
+      portfolioBotCycle = setInterval(showPortfolioBotMessage, 60000);
+    } else {
+      portfolioBotMessage.textContent = portfolioBotCopy;
+      portfolioBotBubble.classList.add('is-visible');
+    }
+    portfolioBotButton.addEventListener('click', () => {
+      document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
+      portfolioBotBubble.classList.remove('is-visible');
+    });
+
     const menuButton = document.querySelector('.menu-toggle');
     const nav = document.querySelector('#primary-nav');
     menuButton.addEventListener('click', () => {
