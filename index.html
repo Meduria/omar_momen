@@ -88,6 +88,12 @@
     .button-primary:hover { background: var(--lime-dark); }
     .button-quiet:hover { border-color: rgba(213,244,122,.5); }
     .hero-art { min-height: 480px; position: relative; display: grid; place-items: center; }
+    .interest-ticker { position:absolute; z-index:4; top:0; left:50%; width:min(112%,480px); transform:translateX(-50%); overflow:hidden; border-block:1px solid var(--line); background:rgba(16,17,15,.78); backdrop-filter:blur(12px); -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent); mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent); }
+    .interest-track { display:flex; width:max-content; animation:interestTicker 34s linear infinite; }
+    .interest-set { display:flex; flex:0 0 auto; align-items:center; gap:13px; padding:9px 13px; color:var(--text); font-size:.68rem; font-weight:650; letter-spacing:.11em; text-transform:uppercase; white-space:nowrap; }
+    .interest-set svg { width:17px; height:9px; fill:var(--lime); flex:none; opacity:.9; }
+    @keyframes interestTicker { to { transform:translateX(-50%); } }
+    @media(prefers-reduced-motion:reduce) { .interest-track { animation:none; } .interest-set[aria-hidden="true"] { display:none; } }
     .art-glow { position: absolute; width: 88%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(213,244,122,.14), rgba(213,244,122,0) 68%); }
     .portrait-card { width: min(100%, 410px); aspect-ratio: .82; position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 46% 46% 24px 24px; background: linear-gradient(145deg, #31372a, #181a16 70%); transform: rotate(2deg); }
     .portrait-card img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; filter: saturate(.78); mix-blend-mode: luminosity; }
@@ -250,6 +256,28 @@
           </div>
         </div>
         <div class="hero-art" aria-label="Portrait and introduction">
+          <div class="interest-ticker" aria-label="Interests">
+            <div class="interest-track">
+              <div class="interest-set">
+                <span>Biking</span><svg viewBox="0 0 32 16" aria-hidden="true"><path d="M1 8 5 5 9 6 12 2 16 5 20 4 23 7 27 5 31 8 27 11 23 9 20 13 16 11 12 14 9 10 5 11Z"/></svg>
+                <span>Sketching</span><svg viewBox="0 0 32 16" aria-hidden="true"><path d="M1 8 5 5 9 6 12 2 16 5 20 4 23 7 27 5 31 8 27 11 23 9 20 13 16 11 12 14 9 10 5 11Z"/></svg>
+                <span>Finance</span><svg viewBox="0 0 32 16" aria-hidden="true"><path d="M1 8 5 5 9 6 12 2 16 5 20 4 23 7 27 5 31 8 27 11 23 9 20 13 16 11 12 14 9 10 5 11Z"/></svg>
+                <span>Swimming</span><svg viewBox="0 0 32 16" aria-hidden="true"><path d="M1 8 5 5 9 6 12 2 16 5 20 4 23 7 27 5 31 8 27 11 23 9 20 13 16 11 12 14 9 10 5 11Z"/></svg>
+                <span>Business</span><svg viewBox="0 0 32 16" aria-hidden="true"><path d="M1 8 5 5 9 6 12 2 16 5 20 4 23 7 27 5 31 8 27 11 23 9 20 13 16 11 12 14 9 10 5 11Z"/></svg>
+                <span>Coding</span><svg viewBox="0 0 32 16" aria-hidden="true"><path d="M1 8 5 5 9 6 12 2 16 5 20 4 23 7 27 5 31 8 27 11 23 9 20 13 16 11 12 14 9 10 5 11Z"/></svg>
+                <span>Dark aesthetics</span><svg viewBox="0 0 32 16" aria-hidden="true"><path d="M1 8 5 5 9 6 12 2 16 5 20 4 23 7 27 5 31 8 27 11 23 9 20 13 16 11 12 14 9 10 5 11Z"/></svg>
+              </div>
+              <div class="interest-set" aria-hidden="true">
+                <span>Biking</span><svg viewBox="0 0 32 16"><path d="M1 8 5 5 9 6 12 2 16 5 20 4 23 7 27 5 31 8 27 11 23 9 20 13 16 11 12 14 9 10 5 11Z"/></svg>
+                <span>Sketching</span><svg viewBox="0 0 32 16"><path d="M1 8 5 5 9 6 12 2 16 5 20 4 23 7 27 5 31 8 27 11 23 9 20 13 16 11 12 14 9 10 5 11Z"/></svg>
+                <span>Finance</span><svg viewBox="0 0 32 16"><path d="M1 8 5 5 9 6 12 2 16 5 20 4 23 7 27 5 31 8 27 11 23 9 20 13 16 11 12 14 9 10 5 11Z"/></svg>
+                <span>Swimming</span><svg viewBox="0 0 32 16"><path d="M1 8 5 5 9 6 12 2 16 5 20 4 23 7 27 5 31 8 27 11 23 9 20 13 16 11 12 14 9 10 5 11Z"/></svg>
+                <span>Business</span><svg viewBox="0 0 32 16"><path d="M1 8 5 5 9 6 12 2 16 5 20 4 23 7 27 5 31 8 27 11 23 9 20 13 16 11 12 14 9 10 5 11Z"/></svg>
+                <span>Coding</span><svg viewBox="0 0 32 16"><path d="M1 8 5 5 9 6 12 2 16 5 20 4 23 7 27 5 31 8 27 11 23 9 20 13 16 11 12 14 9 10 5 11Z"/></svg>
+                <span>Dark aesthetics</span><svg viewBox="0 0 32 16"><path d="M1 8 5 5 9 6 12 2 16 5 20 4 23 7 27 5 31 8 27 11 23 9 20 13 16 11 12 14 9 10 5 11Z"/></svg>
+              </div>
+            </div>
+          </div>
           <div class="art-glow"></div>
           <div class="portrait-card"><img src="https://raw.githubusercontent.com/Meduria/me/main/me.jpg" alt="Portrait of Omar Momen" fetchpriority="high"></div>
           <div class="floating-note note-one"><small>Current focus</small><strong><span class="note-dot"></span>Building Tessra</strong></div>
